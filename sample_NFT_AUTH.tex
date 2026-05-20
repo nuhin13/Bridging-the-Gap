@@ -1,0 +1,1001 @@
+\documentclass[sigconf,review,anonymous]{acmart}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{adjustbox}
+
+\usepackage{algorithmic}
+
+
+% \usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+% \title{Metamask Minecraft VRST ACM}
+
+\title{A Secure Authentication Mechanism For Metaverses Using Non-Fungible Tokens (NFTs)}
+
+
+\author{Mohammed Shakib Hossain}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, BRAC University}
+  \city{Dhaka}
+  \country{Bangladesh}}
+\email{mohammed.shakib.hossain@g.bracu.ac.bd}
+
+\author{Khawaja Ehsun Ul Hawak}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, BRAC University}
+  \city{Dhaka}
+  \country{Bangladesh}}
+\email{ehsun.ul.hawak@g.bracu.ac.bd}
+
+\author{Mutasin Jawad}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, BRAC University}
+  \city{Dhaka}
+  \country{Bangladesh}}
+\email{mutasin.jawad@g.bracu.ac.bd}
+
+\author{Md. Yeasin Ali}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, BRAC University}
+  \city{Dhaka}
+  \country{Bangladesh}}
+\email{yeasin.ali@bracu.ac.bd}
+
+\author{Md Sadek Ferdous}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering, BRAC University}
+  \city{Dhaka}
+  \country{Bangladesh}}
+\email{sadek.ferdous@bracu.ac.bd}
+
+\date{July 2025}
+
+\begin{document}
+
+
+
+\begin{abstract}
+The rapid growth of consumer-grade augmented reality (AR) and virtual reality (VR) devices has driven the interest in metaverses, a type of fully immersive virtual world where people may communicate, conduct their businesses and offer online services. However, similar to any restricted online services, the authentication of users is a crucial component to access services in such metaverses. The password-based authentication mechanism in the traditional online services has a number of limitations such as password vulnerabilities and theft, centralized control, identity fragmentation, session hijacking and so on. Adopting such an authentication mechanism would introduce similar issues in the metaverse domain.  Therefore, a new authentication mechanism must be explored for metaverses. In this research, we propose a system that leverages smart-contracts and blockchain technology for a novel and secure Non-fungible token (NFT) based authentication mechanism for metaverses. An NFT is a unique digital object codified on a blockchain, and can be used to certify ownership and authenticity in a blockchain system. We extend this intrinsic capability of NFTs by integrating a smart-contract supporting blockchain system with a VR metaverse to ensure secure authentication of users within the metaverse. We present the architecture, rooted on a rigorous threat model and requirement analysis of the system, discuss our implemented Proof-of-Concept (PoC), illustrate its use-case, analyse its security and highlight its usability with a usability study. Our research indicates that the proposed system not only increases the security of metaverses,it is also regarded highly usable by the users. 
+\end{abstract}
+
+\keywords{Metaverse, Blockchain, Smart contract, Non-Fungible Token (NFT), Authentication}
+\maketitle
+
+\section{Introduction}
+The word `Metaverse' describes an integrated, fully immersive shared online environment including persistent virtual spaces, virtually modified representations of the real world, and augmented reality experiences where people can communicate, connect with others, and transact commerce. 
+% These virtual spaces combine the digital and real worlds in novel and fascinating ways, providing previously unheard-of opportunities for social engagement and business. 
+Metaverse has a huge market potential and expected to contribute nearly 3 trillion by 2031 to the global GDP \cite{christensen2022potential}. It is a versatile and innovative technology widely spread to various domains and application including gaming, entertainment, real estate, education, retail etc.
+% These technologies play a critical role in the immersive nature of the metaverse, ensuring a seamless and engaging user experience. 
+Individuals can gain access to the metaverse by creating personal avatars and engage in luxurious, realistic interactions within one another via these avatars \cite{wasko2011}. In the Metaverse,users are not only interacting with one another in real-time but they can also design, as well as personalize their digital identities, which will directly communicate with other users too \cite{GANDHI2024123759}.Since this immersive technologies are gaining momentum and spread to more fields such as virtual healthcare where biometric data is share and connect with the user profile, a wide range of security threats emarge, making data integrity and security crucially important \cite{chow2023}.
+\vspace{2mm}
+
+Unlike any other online based application, metaverse also require to authenticate its user's. Many Metaverse platforms have traditionally followed typical authentication mechanism including the combination of usernames and passwords, biometrics, two-factor authentication (2FA), the use of OAuth third party logins, and session tokens. All these processes are associated with weaknesses in an immersive and decentralized environment. These authentication mechanism has several issues like phishing attack, brute-force attacks, password vulnerabilities, credential stealing, session hijacking, Bio-metric data risk etc\cite{manoharan2025,pooyandeh2022, Giaretta2024}. Third-party authentication systems like OAuth force centralized trust which does not comply with decentralized Metaverse and result in single points of failure.
+
+\vspace{2mm}
+Therefore, in order to handle the security challange of the metaverse application, a novel authentication mechanism needs to be explored as it is difficult to control virtual behaviour of an individuals. By leveraging the immutable and distributed properties of the blockchain technology, we can provide secure authentication mechanism to the metaverse. Blockchain technology was first applied by an unknown person or a group of people known as Satoshi Nakamoto in 2008 \cite{satoshi2009}. It works as an immutable ledger that permits decentralized transaction processing which make it difficult to change the data \cite{zheng2017}. Among the possible benefits of blockchain, including transparency, data integrity, and immutability, data security is one of the most substantial ones. It applies high levels of cryptography and consensus mechanisms such as Proof of work (PoW) and Proof of Stake (PoS) to secure data and safeguard against fraudster tempering\cite{cao2020}. Blockchain technology uses smart contracts, which are self-executing legal agreements with the terms of the agreement explicitly recorded in code. Smart contracts guarantee that the terms of the agreement cannot be changed and create digital tokens to offer security, transparency, and confidence \cite{Khan2021}. One of those digital tokens is NFT (Non-fungible tokens), which can be useful for providing authentication in a digital environment such as metaverse. NFTs are unique digital assets stored on a blockchain that can not be trade-able or convertible into other tokens \cite{lopez2025}. It can be used to verify the legitimacy and the ownership of the user's unique item such as virtual real estate, digital artwork, and so on.
+
+
+
+% Based on these functionalities, Non-Fungible Tokens (NFTs) as a form of blockchain technology present an interesting source of workable blockchain technology since they provide a unique, verifiable, and tamper-proof digital identity that can potentially be used for secure authentication in metaverse context. 
+
+% The increasing popularity of cryptocurrencies and NFTs related to the user avatar demonstrates a change in ownership and identity to the digital form. In addition, the idea of the appearance of services, such as virtual healthcare, where biometric information is transferred (shared) and also is connected to the profile of a user, data integrity and security become critically important.
+
+
+\vspace{2mm}
+Thus, it is imperative that the Metaverse Application offer a novel authentication mechanism that leverages the concept of Non-fungible tokens (NFTs) to enhance identity management, security, user experience, and transaction across a federated Metaverse environment, where multiple platforms collaborate under a shared framework of trust.
+
+ The contributions of this work consist mainly in:
+\begin{enumerate}
+    \item \textbf{Analysing existing authentication mechanism used for Metaverse:} 
+    We analyzed the existing methods of authentication applied on Metaverse platforms and the problems and loopholes that exist in them especially on managing the decentralized identity and securing the user information on the Metaverse.
+    
+    \item \textbf{Designing the architecture of an NFT based Authentication: } We offer a new system in which user can access to the metaverse using NFT credentials. This increases interoperability, eliminates repeated sign-ins and is more secure.
+   
+    \item \textbf{Developing and implementing a system based on our proposal: } A functional prototype was realised with all the protocol flows and smart contract functionality, as well as an identity tool developed using NFTs. The prototype shows how the system can manage and prove identities of users securely, in Metaverses.
+    
+    \item \textbf{Testing, Evaluation and Comparative Analysis of Our proposed system: } The system was tested and evaluated in terms of effectiveness, security, and usability. When compared to the existing and traditional ways of utilizing NFTs, relations between our approach and decentralization, control by users, and demonstrated the benefits of our approach.
+
+ 
+\end{enumerate}
+
+
+
+
+% % literature review
+
+\section{Relevant Work}
+In this section, we present a summary of relevant research works.
+
+\vspace{2mm}
+% The research paper \cite{elazzaoui2024qnft} focuses on the issue of technologies of Metaverse and the applicability of non-fungible tokens (NFT) to safeguard copyrights in this virtual world. In the context of this paper, various threats and opportunities that appear within the evolving digital environment will be discussed in detail, especially regarding the security and authenticity aspects of digital transactions within the Metaverse. The authors highlight the privacy and ownership, authenticity concerns in the Metaverse where standard legal concepts such as copyright and ownership are being tested. This research aims to advance a more secure and protected quantum-based NFT solution that will also safeguard copyrights in Metaverse. Furthermore, the paper discusses the basic technologies underpinning NFTs, including blockchain technology and smart contracts, and their importance in providing copyright protection. It also describes the approaches and the methods that NFT marketplaces have adopted to enhance security,  prevent copyright violations, and ensure that the Metaverse fosters respect for intellectual property rights. Furthermore, the paper presents the concept of quantum hypergraph states as well as its possibility to apply them to the construction of secure blockchain systems, offering an alternative approach to traditional ledger and hash functions. In conclusion, the given research paper offers relevant information on the use of Non-Fungible Tokens (NFTs), blockchain technology, and copyright protection in the context of the Metaverse. It offers a comprehensive analysis of the security measures implemented by NFT marketplaces in different countries, highlighting the advancements and challenges in this rapidly evolving landscape. The proposed quantum NFT solution presents a novel approach to enhancing security and ensuring copyright protection in the Metaverse, paving the way for future studies and implementations in the field.
+
+
+The paper by \cite{elazzaoui2024qnft} analyses security, copyright, and ownership issues within the Metaverse, focusing on how digital rights and authenticity can be protected by NFTs and underlying technologies like blockchain and smart contracts. The authors outline multiple risks to privacy and copyright within virtual worlds, considering existing practices in NFT marketplaces to increase the level of security and avoid copyright infringement. One of the highlights of the paper is a quantum approach to NFT introduction of quantum hypergraph state personalities as the next-generation solution to future cryptographic complications and allowing even more security and copyright protection in the Metaverse. The work gives a holistic outlook of technical and legal initiatives in the world including what has been done and the new directions that can be taken in the management of secure digital assets in the immersive virtual worlds.
+\vspace{2mm}
+
+% Hong et al. \cite{hong2022}, published an eye-blinking EOG user authentication system based on a blockchain, Ethereum, and Non-Fungible Token (NFT). The study suggests that the decentralized system based on blockchain technology can solve the problems associated with the use of traditional methods of user identification. The study proposes to implement blockchain technology to eliminate the challenges linked to ordinary user authentication methods. The article presents a method for the storage distribution of biometric factors of users’ identification based on NFT and IPFS, implemented through the Ethereum platform. The paper's key contributions include providing a safe mechanism for handling user biometric data, showing the registration and authentication procedures in the proposed model, and assessing its effectiveness. They efficiently incorporate eye-blinking EOG data as a secure authentication technique while also separating the service and storage environments to improve security. Furthermore, it discusses how to utilize the Ethereum blockchain, NFT, and IPFS for distributed storage; and how biometric information can be fabricated or falsified. In conclusion, the research emphasizes the effectiveness of applying blockchain technology and NFT for ensuring the safety, openness, and credibility of login procedures for customers. It describes how blockchain can address the limitations of the current approaches to authentication and guarantee a reliable outcome for accredited user authentication and data validation.
+
+Hong et al. \cite{hong2022}, propose a secure user authentication model based on eye-blinking electrooculography (EOG) biometric data, leveraging Ethereum blockchain, NFTs, and the InterPlanetary File System (IPFS). Their decentralized approach addresses vulnerabilities of traditional centralized biometric systems by distributing storage of biometric features as NFTs and securing original data via IPFS. The model separates authentication and data storage environments, enhancing resistance to forgery, falsification, and denial-of-service attacks. Experimental evaluation confirms high accuracy, efficiency, and robustness, demonstrating blockchain and NFT technologies’ effectiveness in establishing secure and reliable biometric authentication.
+
+
+\vspace{2mm}
+Fauzi et al. \cite{fauzi2021nft}, introduced a new approach to the integration of Non-Fungible Tokens (NFTs) in enhancing the security of Single Sign-On (SSO) systems based on OpenID Connect and OAuth 2. 0 protocols. The study assesses today’s security concerns with the existing SSO systems, with the primary focus on the IDP. Introducing the idea of applying NFTs as IDC ownership proof allows the authors to aim at enhancing the security levels and usability of the employed IDP’s authentication process. The concepts considered in the paper are the SSO application with the necessary options for registration, password recovery, and log-in; the model and architecture for NFTs integration with SSO; and the explanation of the login process and NFT operation on OIDC and OAUTH 2. 0. The authors offer very vivid illustrations of how NFTs help overcome typical weaknesses, including ID spoofing, key confusion, etc., in conventional SSO platforms. This paper also raises a concern about the lack of study on scalability, real-world testing, and a comparison with other SSO solutions. In general, the paper discusses the benefits of implementing blockchain-based NFT to eliminate shortcomings of conventional SSO. It shows how with NFT, the concept of digital identity can be altered significantly and offers a realistic approach to how the level of trust and security in user authentication may be improved. From the study displayed it is observed how the current use of blockchain technology is capable of handling the management of the authentication methods and providing a reliable solution towards the removal of existing methods which hampers the trust and data integrity of the users.
+
+\vspace{2mm}
+Banaeian et al. \cite{Banaeian2023}, explored the use of Non-Fungible Tokens (NFTs) as a tool for managing identities in metaverses. It Solves the challenges of managing distributed identities in metaverses, like users having multiple different identities to manage, providing certificates for authentication on metaverses, and handling security and privacy issues. Namely, it shows that we ultimately need to reconcile appropriate levels of decentralization with the idea that a non-regulated system will never be allowed at an institutional/centralized level. It explores how identity and authentication are critical and discusses the importance of using non-fungible tokens (NFTs) for identity management in digital worlds, especially metaverses. The research delves into the utilization of NFTs for assigning unique digital identities to users in metaverse environments, emphasizing their advantages such as transparency, immutability, and verifiable proof of ownership. It also addresses issues related to keeping an eye on identities in a distributed system and managing them without any vogue. Moreover, the proposal introduces the cryptographic tools as their own solutions to fix these problems. Additionally, it highlights the multitude of possibilities metaverses carry with their wide adoption, such as the potential for job creation and investments, as well as how digital twins can be used to enrich realistic experiences.
+
+\vspace{2mm}
+Guidi et al. \cite{guidi2023}, explored the societal implications of Non-Fungible Tokens (NFTs) in the context of the Metaverse economy. The authors delve into the use of NFTs to represent virtual assets and properties in the Metaverse, focusing on platforms like Decentraland and The Sandbox. increasing prices of Metaverse parcels over time, making acquisition prohibitive and fueling a speculative market similar to physical real estate. It identifies factors driving parcel prices, such as proximity to landmarks, roads, squares, and parcels owned by influencers or enterprises. The analysis uncovers trends in parcel sales, emphasizing the impact of NFTs on the Metaverse estate economy. The paper suggests further research on the social impact of NFTs in the Metaverse economy, particularly in understanding the driving forces behind parcel prices and the implications for wider adoption of Metaverse platforms. The study provides valuable insights into the evolving landscape of the Metaverse and the role of NFTs and blockchain technology in shaping its economy.
+
+\vspace{2mm}
+Tsegaye et al. \cite{brhan2023}, presented a comprehensive strategy for combating counterfeit products using blockchain technology and Non-Fungible Tokens (NFTs). They propose a system that leverages decentralized networks and NFTs to securely authenticate product information. The paper provides a clear outline of the implementation steps for the proposed system, explaining how NFTs and QR codes are utilized to authenticate products and prevent the entry of counterfeit goods into the market. Additionally, the paper discusses the technology and tools employed in developing the system, including ReactJS, Bootstrap, Solidity, Hardhat, OpenZeppelin, and a MongoDB database.
+
+\vspace{2mm}
+Kim et al. \cite{kim2023}, described the method of user authentication in the avatar with the help of DID (Decentralized Identifiers) and SBT (Soul Bound Tokens). The system provides an innovative approach to verifications of identity without revealing personal details from the blockchain through Zero-Knowledge Proofs. In addition to this, it also embraces the privacy aspect of the contract because it can be made in such a way that some information can be concealed while others are revealed. However, some of the limitations stated in the paper include the areas of technicality that include the need for a trusted issuer for creating DID credentials and compatibility issues between the wallet’s address and DID credentials. In addition, the room for improvement in relation to the existing methods of KYC can be established based on the comparison with the proposed system. In conclusion, the paper enhances the progressive development of decentralized identification frameworks integrated into Web3 solutions.
+
+\vspace{2mm}
+Manzoor et al. \cite{manzoor2023}, provided a comprehensive insight into the development of the framework that overcomes the problem of authenticity, integrity, interoperability, and efficiency of Metaverse applications. In this paper, a novel security model that leverages Non-Fungible Tokens (NFTs) and Proof-of-Stake (PoS) consensus within the blockchain scenario is proposed to improve the security and effectiveness of data transactions. An important finding that distinguishes the paper is the deployment of NFTs for user verification and PoS for data validity in a Metaverse context, thereby resulting in the optimization of the overall value of throughput, scalability, and security of Metaverse applications. All in all, by integrating all these technologies, the proposed work presented here shows the merits and effectiveness of the framework in defending and optimizing decentralized applications’ security and performance. In addition, the authors discuss more details about each technology area and its importance in constructing the framework. In this work, by performing an experimental analysis for Ethereum augmented with smart contracts and NFTs, and Proof of Stake consensus algorithm, the practical implications use and quantitative efficiency of the proposed framework have been demonstrated. Evaluations of the throughput and scalability show that the proposed NFT-based blockchain solution is the best fit for the Metaverse given its capability in maintaining data authenticity, data integrity, and data interoperability. Overall, the paper provides a clear and coherent discussion on the integration of NFTs, blockchain technology, and PoS consensus model in enriching Metaverse applications. As a result, the presented framework does not only respond to the current issues but also offers potential for future development in security and extendibility within the Metaverse domain. Thus, the paper is a highly useful contribution to mapping the trends and developments in using blockchain-based security models in the novel generation of decentralized applications. In Table \ref{tab: Comparison Table}, a comparison between key aspects has been highlighted for a better understanding of the discussed paper.
+
+% Literature End
+
+
+\section{System proposal and requirement analysis}
+In this section, we present our proposal (Section \ref{sec:proposal}) and a threat model (Section \ref{sec:threat_model}) and then analyze many functional and security requirements (Section \ref{sec:requirements}) for the proposed Secure authentication mechanism for metaverse Using Non-Fungible Token.
+
+\subsection{System proposal}
+\label{sec:proposal}
+Our goal in this research article is to employ a non-fungible token for revolutionary Metaverse authentication.
+
+\vspace{2mm}
+There are various strategies and techniques for authenticating the Metaverse Application. However, It has a few lacking while providing a complete and coherent solution using NFTs to address all the significant issues like security, usability, scalability, etc. To bridge this research gap, our proposal aims to create a reliable and trustworthy authentication mechanism utilizing NFTs to secure identities, ensure scalability, and provide transparency in the Metaverse. 
+% One of the significant aspects that we present is the concept of Federated Metaverse, which expands on the notion of federated identity systems to enable smooth transitions between multiple Metaverse. In a federated Metaverse, several Metaverse platforms will use a single identity management and authentication system to create a Circle of Trust (CoT). This idea solves a significant research gap: users are frequently limited to specific platforms, necessitating distinct authentication procedures. It facilitates interoperability across multiple Metaverse and allows users to carry their identity and credentials between platforms without re-authenticating repeatedly.
+This strategy offers a reliable, decentralized way to manage identities across several virtual environments, which not only increases user convenience but also strengthens security.
+
+\vspace{2mm}
+% Our proposal intends to establish such federated architecture by utilizing NFTs in combination with blockchain technology. By doing this, we guarantee that users may engage across multiple Metaverses in a smooth manner while adhering to platform-specific guidelines and standards and preserving a reliable, consistent identity.
+Our proposal intends to establish such architecture by utilizing NFTs in combination with blockchain technology. By doing this, we guarantee that users may engage with Metaverse platform in a smooth manner while adhering to platform-specific guidelines and standards and preserving a reliable, consistent identity.
+
+% \vspace{2mm}
+% To overcome these shortcomings, our proposed approach using NFTs to develop a strong  authentication system for metaverse applications that will guarantee:
+% \begin{enumerate} [label=\roman*.]
+
+% \item \textbf{Complete identity management:} Each user in the metaverse application will be given a unique, unchangeable identity that will be secure and verified using NFTs.
+
+% \item \textbf{Improve Security and scalability:} To improve the security and scalability in metaverse applications, we can combine NFTs along with some cutting-edge blockchain protocols like Proof of Stakes (PoS).
+
+% \item \textbf{Information and product verification :} making use of NFTs in order to verify the legitimacy of digital assets and to ensure the safety and transparency of all ownerships and trade activities within the Metaverse environment.
+
+% \item\textbf{Federated Identity for Metaverse:} By employing a single authentication mechanism, our method will allow users to move between several Metaverse in a federation. We want to establish a Circle of Trust (CoT) that facilitates secure and uniform identity management across Metaverses by utilizing NFTs and a common registry across many platforms. This ensures users have a reliable and easy transition across multiple Metaverse without compromising security or guidelines to platform-specific guidelines. 
+% \end{enumerate}
+
+% \vspace{2mm}
+% By combining these components, our solution will provide a scalable, secure, and intuitive authentication system for metaverse applications.
+
+% \subsection{Methodology}
+% There are six necessary steps based on the design science research methodology. The Design Science Research Methodology (DSRM) is an organized process for creating and assessing artifacts to solve recognized issues or difficulties, specifically within the fields of information systems and related fields \cite{dsrm}. The following steps we need to follow to propose research are:
+
+% \begin{enumerate}
+
+% \item \textbf{Threat modeling: }In the initial step, we will determine and evaluate possible security risks and vulnerabilities related to NFT-based Metaverse authentication.
+
+% \item \textbf{Requirement Analysis: }In the requirement analysis step, we identify and analyze the functional and non-functional requirements essential for the secure authentication mechanism in the metaverse using NFTs.
+
+% \item \textbf{Architecture Design: }In this step, the overall work plan of the assigned literature for developing an authentication system will be designed. Key components and their interactions are defined to ensure a secure and efficient system.
+
+% \item \textbf{Protocol Flow: }The protocol flow step outlines the detailed steps involved in the NFTs authentication process.
+
+% \item \textbf{Implementation: }In the implementation phase, the designed architecture and protocols are developed and integrated into the metaverse system.
+
+% \item \textbf{Testing \& Evaluation: }The last step is the testing and validation process where the implemented system is tested to see if it meets all the requirements and functions optimally.
+% \end{enumerate}
+% \vspace{2mm}
+
+% Here, we first examine the ideas of Blockchain, Non-Fungible Tokens, Metaverse, and authentication mechanisms in order to properly grasp the topic. We have therefore read a number of books and research articles in order to be able to convey the central idea that is necessary for the thesis. Next, we discovered an issue with the current authentication protocols, particularly with online services like Metaverse.  
+
+
+
+\subsection{Threat Modeling}
+\label{sec:threat_model}
+
+Threat modeling is a way of utilizing a model to evaluate threatening factors that can cause security issues in any system \cite{shostack2014threat}. This way it also enhances the strength of the systems as any faults are pinpointed before the faults are even put in place. Since our work is dedicated to using NFTs for authentication in the metaverse, where identity management plays a vital role, threat modeling is required. In order to categorize the threats we have identified, we have selected the STRIDE threat model \cite{shostack2014threat}, which is quite popular and which preserves the legitimacy, improbability, confidentiality, availability, integrity, and authorization of your system.
+
+\begin{enumerate}
+
+\item \textbf{Spoofing:} In metaverse, intruders may steal login information or use some other means to steal the metaverse identity and avatar of a user.
+
+\item \textbf{Tampering:} Intruders may modify tokens or other data that may be linked to an NFT, together with the ownership of digital assets or the details of the tokenization methodology. This might further erode confidence in the use of the NFT for purposes of validation and genuineness.
+
+\item \textbf{Repudiation:} In an open world like metaverse, users may reject operations such as NFT transfer or activity in the virtual society. This can be a challenge when it comes to holding someone responsible and keeping records of historical events on a blockchain since some blockchains do not offer good logging or auditing.
+
+\item \textbf{Information Disclosure:} In metaverse, identities of users, ownership of an NFT, and the authentication details could get leaked accidentally. This can be due to weak encryption, weak access control, insecure APIs, or logging mechanisms that compromise user privacy and hence hinder the adoption of an NFT-based authentication system.
+
+\item \textbf{Denial of Service (DoS):} It can be used to disrupt services and impede the functioning of NFT marketplaces and metaverse platforms, blocking users and their avatars as well as their transactions with each other and between them. This can be done by providing too much traffic to the network so as to cause congestion or by identifying a likely time when the system vulnerabilities are likely to be exploited.
+
+\item \textbf{Elevation of Privilege:} Specific weaknesses may include system vulnerabilities that the hackers can exploit to gain higher privileges or in the process of creating, modifying, or deleting NFTs or even interfering with authentication procedures. This can become a major issue of concern because it may compromise the stability as well as security of the general metaverse authentication system \cite{atzei2017survey}.
+
+\end{enumerate}
+
+\subsection{Requirement Analysis}
+Before implementing the model, it is necessary to carry out a requirement analysis. It is also important to note that prior to the implementation phase, it is helpful to discuss and assess functional and non-functional or security requirements to avoid future problems that may hinder us from doing our work effectively. Functional requirements state what is required of the system to be effective and efficient while nonfunctional requirements state security issues and other important aspects of the system.
+
+\subsubsection{Functional requirements}
+\label{sec:requirements}
+
+This sub-section outlines the capability and essential components of our proposed system is represented by functional requirements.
+
+\begin{itemize}
+    \item \textbf{F1:} Implementing an NFT-based authentication to preserve the privacy of metaverse users.
+    \item \textbf{F2:} Developing a blockchain middleware to authenticate user interaction with the system as well as mitigate centralization problems.
+    \item \textbf{F3:} Ensuring various metaverse platforms can integrate properly with the authentication system.
+    \item \textbf{F4:} Enabling users to authenticate using authentication NFTs from their digital wallet (E.g. Metamask).
+\end{itemize}
+
+\subsubsection{Security requirements}
+This sub-section outlines the capability and essential components of our proposed system represented by security requirements.
+\begin{itemize}
+    \item \textbf{S1:} As we are using NFT-based identity management, access to the services will be strictly given only to those who have verified and genuine NFT credentials, thus mitigating T1 and T6.
+    \item \textbf{S2:} Implementing blockchain technology that will track every authentication transaction in the chain should make data tempering difficult and ensure accountability for every transaction. This will mitigate T2 and T3.
+    \item \textbf{S3:} Ensure to filter out and mitigate all the requests that do not have a proper and valid NFT credential and thereby mitigate T5.
+    \item \textbf{S4:} Use secure encryption methods for the exchange and storage of data which should mitigate T4.
+\end{itemize}
+
+
+% System proposal End
+
+
+% Architecture & Implementation Start
+\section{Architecture and Implementation}
+\subsection{Architecture}
+\label{chap:arch}
+
+In figure \ref{chap:arch}, We presents the architecture of our proposed NFT-based authentication mechanism within a single Metaverse application (e.g., Minecraft). The system enables users to authenticate using a verifiable ERC-721 Non-Fungible Token (NFT), issued and managed by the Metaverse itself.
+
+When a user attempts to log in, the system checks the public blockchain for a valid NFT associated with their wallet (e.g., via Metamask). If found, the NFT’s ownership is verified on-chain, and the user is granted access. If not, the system prompts the user to register and mints a new NFT to represent their identity, which is recorded on the blockchain.
+
+This approach eliminates reliance on traditional credentials and provides a transparent, decentralized, and tamper-resistant authentication process. The use of ERC-721 ensures that each NFT is unique, verifiable, and compatible with existing blockchain tools.
+
+By simplifying the architecture to a single Metaverse environment without relying on federation or cross-domain trust, the system maintains strong security while offering users a streamlined login experience. Blockchain transparency and NFT immutability ensure authenticity and integrity throughout the authentication flow.
+% In Figure \ref{arct1}, we present an architectural representation of our proposal. The diagram illustrates a system where a user engages with a Metaverse to obtain services. The flow can be demonstrated through various situations, depending on the user's registration status and their current NFTs recorded inside the Blockchain system generated via specific Metaverse (Minecraft). The architecture gives users flexibility by enabling them to authenticate with several NFTs in a  Metaverse platform, all the while preserving the process's security and integrity through an integrated trusted body.
+
+
+% \vspace{2mm}
+% The application makes use of a public blockchain in order to user authentication via providing a transparent and decentralized approach to manage and validate the NFTs in order to authenticate the user produced through the Metaverse application. It will allow the user's credentials to be accessed and validated in all participating Metaverses. Users will get full visibility of the issued NFTs for them by different Metaverse. As long as the NFT was issued by a reliable Metaverse or the service provider Metaverse, the user will be allowed to choose any of them for authentication.
+
+% \vspace{2mm}
+% The ERC-721 standard non-fungible tokens (NFTs) are used in each Metaverse in this federation to authenticate and identify users. This guarantees compatibility across Metaverses and streamlines the process of confirming the legitimacy and ownership of NFTs on various platforms. The federation's trust requirements are fulfilled by using ERC-721, which ensures that each user's NFT is distinct, non-fungible, and safely maintained on the public blockchain.
+
+
+% \vspace{2mm}
+% \begin{figure}[!h]
+% \centering{\includegraphics[scale=0.45]{images/Architecture/architecture1.pdf}}
+% \vspace{5mm}
+% \caption{Architecture of the proposed system}
+% \label{arct1}
+% \end{figure}
+% \vspace{2mm}
+
+
+% \vspace{2mm}
+% \begin{figure}[!h]
+% \centering{\includegraphics[scale=0.50]{images/Architecture/arct1.pdf}}
+% \vspace{5mm}
+% \caption{Architecture of the proposed system}
+% \label{arct1}
+% \end{figure}
+% \vspace{2mm}
+% -----------------------------------------------------
+\vspace{2mm}
+\begin{figure*}[!h]
+\centering
+% First Image
+\includegraphics[scale=0.35]{images/Architecture/arct1.pdf}
+
+
+\vspace{5mm}
+\hspace{-40mm}
+{\fontfamily{phv}\selectfont \underline{\text{\small{illustration of our proposed system:}}}}
+
+
+
+\vspace{2mm}
+% Second Image
+\includegraphics[scale=0.70]{images/Architecture/Legends.pdf}
+\vspace{5mm}
+
+\caption{Architecture of the proposed system with two images and a statement in between}
+\label{arct1}
+\end{figure*}
+% --------------------------------------------------
+% \begin{figure*}[!t]
+%   \centering
+
+%   % Main architecture diagram
+%   \includegraphics[scale=0.35]{images/Architecture/arct1.pdf}
+  
+%   \vspace{1em}
+%   {\fontfamily{phv}\selectfont\itshape \small Illustration of our proposed NFT-based authentication system.}
+  
+%   \vspace{1em}
+%   % Legends or supporting image
+%   \includegraphics[scale=0.70]{images/Architecture/Legends.pdf}
+  
+%   \caption{System architecture for NFT-based user authentication in a single Metaverse environment. The top diagram illustrates the authentication workflow, and the bottom shows supporting legends.}
+%   \label{fig:architecture}
+% \end{figure*}
+
+% \vspace{2mm}
+
+
+
+
+
+% \vspace{2mm}
+% In order to develop trusting connections with other Metaverses, each Metaverse in the federation creates a trustee body. The initial protocol for the Metaverse does this by establishing a registry table shown in Figure \ref{arct1}. The registry table contains a list of various Metaverses that can attest to a user's identity by verifying the NFTs generated via those Metaverses. This serves as the basis for a circle of trust (CoT) in which various Metaverses serve as one another's Identity Providers (IdP).
+
+% \vspace{2mm}
+% The authentication process begins when a user sends a request to a service provider, in this case of Figure \ref{arct1}, Metaverse 1 (M1), to access specific services. To verify the user's authenticity, Metaverse 5 (M5) first sees if they have an NFT. If the user is not verified by Metaverse 1 (M1), It consults its trusted partners, Metaverse 2 (M2) and 3 (M3) to see if the user has been authenticated. If none of the metaverses have verified the user, the user can request to create an NFT and be authenticated by any of the metaverses acting as identity providers. When the NFT is generated, a transaction is recorded on the blockchain proving the ownership between the user and the NFT. This ownership is verified by the blockchain and sends a response back to the metaverse. The verified ownership of the NFT is then transmitted back to Metaverse 1 (M1) and ultimately returned to the user, completing the authentication process and allowing the user access to the requested services.
+
+
+
+
+% \vspace{2mm}
+
+% \begin{figure}[!h]
+% \centering{\includegraphics[scale=0.60]{images/Architecture/architecture2.pdf}}
+% \vspace{5mm}
+% \caption{Architecture of the interconnection between Metaverse}
+% \label{arct2}
+% \end{figure}
+
+
+% \vspace{2mm}
+
+
+
+
+
+% \vspace{2mm}
+% This architecture provides a secure, adaptable, and transparent user authentication process throughout a Metaverse Federation by utilizing the feature of public blockchain system and NFTs that comply with ERC-721. The relationship of Trust between Metaverse holds in individuals' registry tables provides redundancy and improves users' experience, by ensuring users can authenticate using pre-existing NFTs. By utilizing the structure, the Metaverse Federation can offer seamless service access while preserving the security, confidentiality, and authenticity of users' identities.
+% \vspace{2mm}
+
+% Implementation
+% \subsection{Implementation}
+% This proposed system is established based on the design of secure, decentralized identity management and cross-metaverse platform authentication using NFTs. It has been decided to use a modular, scalable structure together with blockchain infrastructure, web technologies and integrated gaming environments into a seamless and federated whole..
+
+% \vspace{2mm}
+% The backbone of the platform is \textbf{Next.js v15.1.0}, which is the primary full-stack platform to develop both the interface with the customer and the backend. It also supports server-side rendering (SSR), and static site generators (SSG), providing better performance and scalability of high-traffic decentralized apps. NFT minting, identity verification, signature security, metadata lookup and the most important services are provided through Back end APIs which are constructed using \textbf{Node.js v22.14.0}.
+
+% \vspace{2mm}
+% To enable Web3 communication and blockchain connections, the system leverages \textbf{wagmi v2.14.8} and \textbf{web3.js v4.11.0} which enable smooth smart contract call, wallet connections, and broadcasting of transactions on the frontend. The smart contracts are created in \textbf{Solidity v0.8} with the reference to \textbf{ERC-721}, that have an ability to issue Non-Fungible Tokens to be used as identity tokens and can be validated and cannot be tampered with.
+
+% \vspace{2mm}
+% Every NFT identity token is cryptographically linked to a verified user metadata and published with the \textbf{Elliptic Curve Digital Signature Algorithm (ECDSA)}. In order to allow strong verification of signatures within federated settings, the system uses the \textbf{SignatureChecker} utility, a utility that validates ECDSA signatures in the blockchain such that only authorized parties can issue or verify identity credentials.
+
+% \vspace{2mm}
+% To achieve realistic communication with digital environments, the site utilizes \textbf{Minecraft Paper v1.21}, a modified game server build, which has the comparison of plugins, and supports federated gameplay factors. In this context, user identity verification is performed by their identity NFT enabling the smooth involvement in federated metaverses. The hooking mechanism of Smart contract and external adapters will allow secure communication between NFT verification infrastructure and Minecraft instances.
+
+% \vspace{2mm}
+% The communication between the processes and orchestration of transactions are handled with \textbf{SperkJava v2.9.3}, a proprietary glue layer between Java-based game environments and Web3 components. This guarantees low latency interactions and safe facilitating of blockchain identity to in-game events or permissions.
+
+% \vspace{2mm}
+% Throughout the system, ERC-721 token is not only a representation of identity but also a credential to access different zones and resources in the metaverse. Metadata Digital signatures of a recognized entity in the federated trust network are included in a unique payload which is verified by a registration authority when creating each identity NFT.
+
+% \vspace{2mm}
+% This end-to-end deployment means that an identity infrastructure that is interoperable, verifiable, and tamper-resistant will exist in the metaverse. It enables safe boarding of users and metaverse instances, enacting digital trust with ECDSA signatures, and enables a decentralized authentication across a variety of virtual worlds.
+
+\subsection{Implementation}
+
+Our prototype system enables decentralized user authentication for a single Metaverse application (Minecraft) using NFTs as identity tokens. The system is built on a modular architecture integrating blockchain, web technologies, and gaming environments.
+
+We use \textbf{Next.js v15.1.0} as the primary full-stack framework for both frontend and backend. Server-side rendering (SSR) and static generation improve scalability and performance. Core backend services—such as NFT minting, signature verification, and identity checks—are implemented in \textbf{Node.js v22.14.0}.
+
+To facilitate blockchain interactions, we use \textbf{wagmi v2.14.8} and \textbf{web3.js v4.11.0}, which enable wallet connection and smart contract calls. Smart contracts are written in \textbf{Solidity v0.8} based on the \textbf{ERC-721} standard to issue unique, verifiable NFTs for each user.
+
+Each NFT is cryptographically signed using the \textbf{Elliptic Curve Digital Signature Algorithm (ECDSA)} and verified via the \textbf{SignatureChecker} utility. This ensures that only authorized contracts can issue identity tokens, and that ownership can be reliably verified on-chain.
+
+We integrate with \textbf{Minecraft (Paper v1.21)}, a customizable game server, to simulate user login and gameplay. When a user connects, their NFT is verified via Metamask in the browser. On successful authentication, game access is granted. A middleware layer, \textbf{SperkJava v2.9.3}, facilitates secure, low-latency communication between the blockchain and Java-based Minecraft server logic.
+
+NFTs also serve as access credentials within the game. User metadata and digital signatures are embedded in the token payload and verified at login.
+
+This full-stack deployment demonstrates how ERC-721 NFTs can function as verifiable, tamper-resistant identity credentials for immersive virtual environments, enabling decentralized, secure login without traditional passwords.
+
+
+
+
+
+%Architecture & Implementarion end
+
+% Protocol flow and Use cases start
+\section{Protocol Flow and Use Case}
+We show the use cases with their protocol flows of our proposed architecture in this section. We have discussed and elaborated the data model in (Section \ref{sec:data_model}). Then we have shown some specific alforithm in anohter subsection. Moreover, we have discussed different protocol flows in (Section \ref{sec:protocol_1}), (Section \ref{sec:protocol_2}), (Section \ref{sec:protocol_3}), (Section \ref{sec:protocol_4}). We have also mentioned all the cryptographic notation that have been used in each protocol flow in (Table \ref{tab:cryptographic_notations}) and they are self explanatory.
+
+\vspace{2mm}
+\begin{table}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Notations} & \textbf{Description} \\ \hline
+$U$ & User \\ \hline
+$MV_i$ & $i^{th}$ Metaverse of federation \\ \hline
+% $BC$ & BlockChain Network \\ \hline
+% $Registry$ & Registry Table for federation   \\ \hline
+% $Federation$ & Organization where Metaverses stays with mutual trust   \\ \hline
+
+$SC_i$ & Smart Contract of Blockchain or Registry Table or Federation \\ \hline
+
+$Signature_{i}$ & cryptographic proof of $i^{th}$ Metaverse Admin or Users \\ \hline
+% $V_{credentials}$ & credential verification  \\ \hline
+
+$NFT_{MV_i}^U$ & NFT of $MV_i$ for U \\ \hline
+$NFTs_{TruesteeMV}^U$ & All the NFTs of the user issued by trusted Metaverse in the federation \\ \hline
+$SignedCredentials_{MV_i}^U$ & Signed credentials of a user by $i^{th}$ Metaverse\\ \hline 
+$WalletAddress_i$ & Wallet Address of $i^{th}$ Metaverse of the federation or the User\\ \hline
+
+$URL_i$ & A URL Address of $i^{th}$ Metaverse of the federation\\ \hline
+
+$N_i$ & A fresh Nonce \\ \hline
+$[\dots]_K$ & Communication over a channel encrypted with key $K$ \\ \hline
+$[\dots]$ & Communication over an unencrypted channel \\ \hline
+$[[\dots]]$ & Optional data \\ \hline
+\end{tabular}%
+}
+
+\vspace{2mm}
+\caption{Cryptographic Notations}
+\label{tab:cryptographic_notations}
+\end{table}
+
+\vspace{2mm}
+
+\subsection{Data Model}
+\label{sec:data_model}
+In table \ref{tab:data_model}, the data model is designed to facilitate a system to handle request (req) and response (res) of different operations such as authentication, the minting of NFTs, the verification of credentials, and Metaverse registration. Each of these requests causes a particular response:
+$\text{registerMetaverseReq}, \text{getURLReq}{(URL{mv})}, \\\text{addTrusteeReq}, \text{SignatureReq}, \text{NFTReq}, \text{serviceReq}, \text{registerReq}, \\\text{registryCheckReq}, \text{WalletAddressReq},\text{addUserAllowenceReq}, \\\text{isUserAllowenceReq}, \text{NFTMetadataReq},\text{NFTMintReq}$.\\
+\vspace{1mm}
+
+All these requests cause similar responses:
+$\text{registerMetaverseRes}, \text{getURLRes}{(URL{mv})}, \text{SignatureRes},\\\text{addTrusteeRes}, \text{NFTRes}, \text{serviceRes}, \text{registryCheckRes}, \\\text{WalletAddressRes}, \text{addUserAllowenceRes}, \text{NFTMetadataRes}, \\\text{isUserAllowenceRes}, \text{registerRes}, \text{NFTMintRes}$. Each request triggers a corresponding response, ensuring that tasks are executed securely and appropriately.
+
+\vspace{2mm}
+The $serviceReq$ initiates a request using a URL and an optional $inviteCookie$, while the $serviceRes$ provides access to the relevant service. The $registerReq$ includes a service provider URL ($url_{MV_i}$) and a nonce ($N_i$) to initiate the registration process, with the $registerRes$ confirming the registration. The $credentialReq$ seeks credentials, and $credentialRes$ returns a verifiable credential ($VC_{MV_i}$) issued by the metaverse.
+
+\vspace{2mm}
+User credentials (such as email and username) are managed in credentials, which may also include $mvCredentials$ that the metaverse uses for identity purposes. The $NFTMintReq$ involves a request for minting an NFT and includes NFT details. Upon minting, the $NFTMintRes$ generates and returns the NFT token ($NFT_{MV_i}^U$).
+
+
+
+
+
+\vspace{2mm}
+\begin{table}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|l|l|}
+\hline
+$\text{req} \overset{\Delta}{=} ( \text{$registerMetaverseReq$}, \text{$getURLReq_{(URL_{mv})}$}, \text{$addTrusteeReq$}, \text{$SignatureReq$},$  \\ 
+$ \text{$NFTReq$}, \text{$serviceReq$}, \text{$registryCheckReq$}, \text{$WalletAddressReq$},\text{$addUserAllowenceReq$},$ \\ 
+ \text{$isUserAllowenceReq$}$ ,\text{$NFTMetadataReq$}$, \text{$registerReq$},
+\text{$NFTMintReq$})$\\ \hline
+
+$\text{res} \overset{\Delta}{=} ( \text{$registerMetaverseRes$}, \text{$getURLRes_{(URL_{mv})}$}, \text{$addTrusteeRes$}, \text{$SignatureRes$},$ \\
+$ \text{$NFTRes$}, \text{$serviceRes$}, \text{$registryCheckRes$}, \text{$WalletAddressRes$},\text{$addUserAllowenceRes$},$ \\
+$ \text{$WalletAddressRes$}, \text{$isUserAllowenceRes$}$ ,\text{$NFTMetadataRes$}$, \text{$registerRes$},
+\text{$NFTMintRes$})$\\ \hline
+
+% 1st protocol flow
+$\text{$registerMetaverseReq$} \overset{\Delta}{=} ( \text{mvPublicAddress})$ \\ \hline
+% $\text{$registerMetaverseRes$} \overset{\Delta}{=} [ \text{...} ]$ \\ \hline
+
+$\text{$mvSignatureReq$} \overset{\Delta}{=} (\text{mvPublicAddress}, \text{mvTrustRegistryAddress})$ \\ \hline
+
+
+$\text{$mvCredentials$} \overset{\Delta}{=} (\text{mvPublicAddress}, \text{$URL_{mv}$})$ \\ \hline
+
+
+
+% 2nd protocol flow
+$\text{$addTrusteeReq$} \overset{\Delta}{=} (\text{mvPublicAddress, mvTrustRegistryAddress})$ \\ \hline
+
+$\text{$addTrusteeRes$} \overset{\Delta}{=} (\text{Boolean})$\\ \hline
+
+
+% 3rd protocol flow
+$\text{$addUserAllowenceReq$} \overset{\Delta}{=} (\text{mvPublicAddress})$ \\ \hline
+$\text{$addUserAllowenceRes$} \overset{\Delta}{=} (\text{Boolean})$\\ \hline
+
+% 4th protocol flow 
+$\text{$registerReq$} \overset{\Delta}{=} (\text{url}_{MV_i})$ \\ \hline
+
+$\text{$registerRes$} \overset{\Delta}{=} (NFT_{MV_i}^U)$ \\ \hline
+
+
+$\text{$credentials$} \overset{\Delta}{=} (\text{email, username})$  \\ \hline
+
+
+$\text{$NFTMintReq$} \overset{\Delta}{=} (\text{Name, Email, mvPublicAddress, Signature})$ \\ \hline
+
+$\text{$NFTMintRes$} \overset{\Delta}{=} (\text{Minted NFT token}, NFT_{MV_i}^U)$ \\ \hline
+
+% 5th protocol flow
+
+$\text{$NFTReq$} \overset{\Delta}{=} (\text{Request NFT for verification})$ \\ \hline
+$\text{$NFTRes$} \overset{\Delta}{=} (\text{Verified NFT response}, NFT_{MV_i}^U)$ \\ \hline
+
+$\text{$registryCheckReq$} \overset{\Delta}{=} (\text{Identity check request}, MV_i)$ \\ \hline
+$\text{$registryCheckRes$} \overset{\Delta}{=} (\text{Registry verification response}) \\ \hline
+
+\end{tabular}%
+}
+\vspace{2mm}
+\caption{Data Model}
+\label{tab:data_model}
+\end{table}
+
+\vspace{2mm}
+The $NFTReq$ sends a request to verify an NFT, while the $NFTRes$ provides the corresponding verification. The $registryCheckReq$ involves sending identity check requests to the registry ($MV_i$), and the corresponding $registryCheckRes$ delivers the verification response. Furthermore, a metaverse registration can be initiated through the $registerMetaverseReq$, while the $registerMetaverseRes$ confirms the registration. Then, with $addTrusteeReq$ adding a new trustee request, and the $addTrusteeRes$ confirms the addition of the trustee.
+
+\vspace{2mm}
+This comprehensive data model ensures secure handling of metaverse credentials, NFT minting, and verification processes, while facilitating communication between users, the metaverse, service providers, and the blockchain.
+
+\subsection{Algorithm} 
+The section lists the essential algorithms whose functionality supports the functions of the entire system, allowing the safe management of digital assets and the decentralized management of governance. Similarly to how Identity Provider and Service Provider can be able to establish a cryptography trust and metadata sharing to enable secure authentication flows, those are algorithms that facilitate verifiable operations in our architecture. We shall enter into Algorithm \ref{alg:safeMint} outlining the secure minting process of the Non-Fungible Tokens; Algorithm \ref{alg:getNFTMetadata}, which describes how the metadata of NFTs is retrieved depending on their ownership.e secure and transparent voting mechanism of federation membership. By themselves, these algorithms establish the functional core of exclusive communication and decentralized decision-making within the system.
+
+\vspace{2mm}
+
+\begin{algorithm}
+\caption{\texttt{safeMint} Function}
+\label{alg:safeMint}
+\begin{algorithmic}[1]
+\Function{safeMint}{address \textit{to}, string memory \textit{name}, string memory \textit{email}, bytes memory \textit{signature}}
+    \State \texttt{bytes32 hash = keccak256(abi. encodePacked(to, name, email));}
+    \State \texttt{bytes32 message = MessageHashUtils
+    .toEthSignedMessageHash(hash);}
+    \State \texttt{address recovered = ECDSA.recover(message, signature);}
+    \State \texttt{uint256 tokenId = \_nextTokenId++;}
+    \State \texttt{TokenMetadata memory metaData;}
+    \State \texttt{metaData.name = name;}
+    \State \texttt{metaData.email = email;}
+    \State \texttt{metaData.id = tokenId;}
+    \State \texttt{metaData.creator = recovered;}
+    \State \texttt{\_tokenMetadatas[tokenId] = metaData;}
+    \normalsize
+    \State \texttt{\_safeMint(to, tokenId);}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+\vspace{2mm}
+
+
+The Algorithm \ref{alg:safeMint} is responsible for minting a new Non-Fungible Token (NFT) safely on the blockchain. It accepts multiple parameters namely $to$ (the wallet address of the user), $name$ (the name that is tied to the NFT), $email$ (the email that is linked to the NFT), signature (a cryptographic signature of the metaverse that authorizes the minting request).
+
+\vspace{2mm}
+Then the process is initiated by generating a unique hash of the recipient $address$, $name$, and $email$ with the help of $keccak256(abi$ $.encodePacked(to, name, email))$.  Through $ECDSA.recover(message, signature)$ one can recover the address of the signer with this message hash and the provided signature. Furthermore , an Ethereum-signed message hash is obtained $MessageHashUtils.toEthSignedMessageHash(hash)$. This is one of the necessary steps in recovery that confirms the minting request is made by the true creator or a specified party.
+
+\vspace{2mm}
+An incremental $\_nextTokenId$ is created into a new $tokenId$. After that, a structure named $TokenMetadata$ is created that is filled with the provided and generated information being inserted into its $name$, $email$, and $id$ variables. The recovered address is also taken as the creator of this particular $tokenId$ in the $TokenMetadata$. Then, such metadata is stored in the $\_tokenMetadatas$ mapping to ensure the association between $tokenId$ and its information. 
+
+\vspace{2mm}
+Then, The $\_setTokenURI$ method is called and is used to set a Uniform Resource Identifier (URI) to the newly minted token that is to reference a Google Drive link that includes the on-chain metadata or asset of the NFT. Lastly, the main $safeMint(to, tokenId)$ method is called to record the official change of ownership to to address in the blockchain in regards to create new NFT. The whole process of this provides the necessary level of security, since the only entities will be allowed to create new tokens of the NFT, and all the corresponding metadata will be attached and saved appropriately.
+
+
+
+\begin{algorithm}[H]
+\caption{getNftMetadataByAddress Function}
+\label{alg:getNFTMetadata}
+\begin{algorithmic}[1]
+\Function{getNftMetadataByAddress}{address \textit{walletAddress}}
+    % \State \texttt{// Reference: \url{https://github.com/sudeepgumaste/nft-auth/blob/main/nft-contract/contracts/NFKey.sol}}
+    \State \texttt{uint256 nfKeysCount = balanceOf(walletAddress);}
+    \State \texttt{TokenMetadata[] memory nfKeys = new TokenMetadata[](nfKeysCount);}
+    \State \texttt{uint256 currentIndex = 0;}
+    \For{\texttt{uint256 i = 0; i < \_nextTokenId; i++}}
+        \If{\texttt{ownerOf(i) == walletAddress}}
+            \State \texttt{nfKeys[currentIndex] = \_tokenMetadatas[i];}
+            \State \texttt{currentIndex++;}
+        \EndIf
+    \EndFor
+    \State \Return \texttt{nfKeys;}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\vspace{2mm}
+The Algorithm \ref{alg:getNFTMetadata} allows getting all the NFT metadata tracked by a specific \\$walletAddress$. It is a view function, which implies that it does not have any effect on the state of the block chain and can call it without gas cost.
+\vspace{2mm}
+
+The following function begins by counting the total amount of NFTs possessed by the $walletAddress$ via the $balanceOf(walletAddress)$. This number is further employed to create a dynamic array of $TokenMetadata$, named $nfKeys$, which is going to hold metadata information of all NFTs owned by the given address. A $currentIndex$ variable is set to allow the tracing of the current position within the array of the $nfKeys$.
+\vspace{2mm}
+
+Then the function loops over all active $\_nextTokenId$ (that is, all the issued tokens on the contract). It makes sure that the $ownerOf(i)$ (the person who holds value of any token i) is the same as the $walletAddress$ being used. In the event that it matches, then this NFT is owned by the $walletAddress$. When that happens then the TokenMetadata of that token at the $\_tokenMetadatas[i]$ mapping is copied to the $nfKeys$ array at the $currentIndex$, and then the $currentIndex$ is incremented. This process goes on untill it checked all the token.
+
+\vspace{2mm}
+Lastly, the algorithm returns the $nfKeys$ array that is filled with all $TokenMetadata$ of the NFTs in the possession of the $walletAddress$ now. This functionality is then a sort of query to the world to know all the NFTs that belongs to a particular user on the smart contract.
+\vspace{2mm}
+
+% protocol flow start
+\subsection{NFT-Metaverse Identity Registration Protocol Flow and Use cases}
+\label{sec:protocol_4}
+
+To access metaverses, a user must register and receive an NFT following the protocol presented in (Table \ref{tab:protocol_4}). The flow is outlined below:
+\begin{table}[H]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{|c|l|}
+        \hline
+        \textbf{Steps} & \textbf{Description} \\
+        \hline
+        M1   & \textbf{$U$ \rightarrow $MV_1$} : [N1, $registerReq$, $credentials$]$_\text{HTTPS}$ \\ \hline
+        M2   & \textbf{$MV_1$ \rightarrow $U$} : [N1, $registerRes$, $SignedCredentials_{MV_1}^U$]$_\text{HTTPS}$ \\ \hline
+        M3   & \textbf{$U$ \rightarrow $SC_{Token}$} : [N2, $NFTMintReq$, $credentials$, $SignedCredentials_{MV_1}^U$]$_\text{HTTPS}$ \\ \hline
+        M4   & \textbf{$SC_{Token}$ \rightarrow $U$} : [N2, $NFTMintRes$, $NFT_{MV_1}^U$]$_\text{HTTPS}$ \\ \hline
+        
+        % M5   & \textbf{$BC$ \rightarrow $MV_1$} : [N3, $NFTMintRes$, $NFT_{MV_1}^U$]$_\text{HTTPS}$ \\ \hline
+        % M6   & \textbf{$MV_1$ \rightarrow $U$} : [N1, $registerRes$, $NFT_{MV_1}^U$]$_\text{HTTPS}$ \\ \hline
+    \end{tabular}%
+    }
+
+    \vspace{2mm}
+    \caption{NFT-Metaverse Identity Registration Protocol}
+\label{tab:protocol_4}
+\end{table}
+\begin{itemize}
+    \item \textbf{Step 1:} The user ($U$) starts the registration process with the first message $M1$, nonce ($N1$), the ($registerReq$) and the user information ($credentials$) encrypted with HTTPS sent to the metaverse ($MV_1$).
+    \item \textbf{Step 2:} Upon receiving message $M1$, the metaverse ($MV_1$) sends back a response of registration ($registerRes$) and signed credentials of the user ($SignedCredentials_{MV_1}^U$) with nonce ($N1$) as per message $M2$.
+    \item \textbf{Step 3:} Then, The user ($U$) responds by sending $M3$ message, which includes nonce ($N2$), NFT minting request ($NFTMintReq$) with the signed credentials of the user ($SignedCredentials_{MV_1}^U$) and the user's credentials ($credentials$) to the Blockchain ($SC_{Token}$). These credentials are sent over HTTPS to ensure confidentiality.
+    
+    \item \textbf{Step 4:} Finally, the Blockchain ($SC_{Token}$) sends the last message $M4$ to the user ($U$), which includes the initial nonce ($N1$), NFT Minting response ($NFTMintRes$), and the minted token ($NFT_{MV_1}^U$). This ensures that the user receives confirmation of their registration and an NFT credential to interact with the system.
+\end{itemize}
+
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.25]{images/usecase/signup.pdf}}
+\vspace{5mm}
+\caption{Authentication Page}
+\label{metfig1}
+\end{figure}
+
+At first The Authentication Page will be shown to the User by the Minecraft \\Metaverse in (Figure \ref{metfig1}).
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.40]{images/usecase/registerform.pdf}}
+\vspace{5mm}
+\caption{Register Form}
+\label{metfig2}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.40]{images/usecase/metamaskregtransact.pdf}}
+\vspace{5mm}
+\caption{Confirming Smart Contract Transaction on Metamask}
+\label{metfig3}
+\end{figure}
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.25]{images/usecase/registrationsuccess.pdf}}
+\vspace{5mm}
+\caption{Register Success Screen}
+\label{metfig4}
+\end{figure}
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.25]{images/usecase/newlyminted.pdf}}
+\vspace{5mm}
+\caption{Freshly Minted NFT Showing up for Login}
+\label{metfig5}
+\end{figure}
+
+when the User clicked the Sign Up button, it will redirect to the Registration form in (figure \ref{metfig2}). Then, after confirming the transaction via metamask it will successfully mint a new NFT to the user wallet which will be shown in the view NFT page shown in (figure \ref{metfig5}).
+
+\subsection{NFT-Metaverse Identity Authentication Protocol Flow and Use Cases}
+\label{sec:protocol_5}
+In this protocol (Table \ref{tab:protocol_5}), we authenticate a user to access a Metaverse service leveraging an NFT in a federated authentication manner. The flow is presented below:
+
+\begin{table}[H]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{|c|l|}
+        \hline
+        \textbf{Steps} & \textbf{Description} \\
+        \hline
+        M1   & \textbf{$U$ \rightarrow $MV_1$} : [N1, $serviceReq$]$_\text{HTTPS}$ \\ \hline
+        M2   & \textbf{$MV_1$ \rightarrow $U$} : [N2, $WalletAddressReq$]$_\text{HTTPS}$ \\ \hline
+        M3   & \textbf{$U$ \rightarrow $MV_1$} : [N2, $WalletAdressRes$, $WalletAddress_U$ ]$_\text{HTTPS}$ \\ \hline
+        M4   & \textbf{$MV_1$ \rightarrow $SC_{Token}$} : [N3,$NFTReq$, $WalletAddress_U$]$_\text{HTTPS}$ \\ \hline
+        M5   & \textbf{$SC_{Token}$ \rightarrow $MV_1$} : [N3,  $NFTRes$, $NFTs^U$]$_\text{HTTPS}$ \\ \hline
+        M6   & \textbf{$MV_1$ \rightarrow $U$} : [N5, $NFTs^U_{TrusteeMV}$]$_\text{HTTPS}$ \\ \hline
+        M7   & \textbf{$U$ \rightarrow $MV_1$} : [N5, $NFT^U_{mv}$]$_\text{HTTPS}$ \\ \hline
+        
+        M8   & \textbf{$MV_1$ \rightarrow $U$} : [N6, $SignatureReq$]$_\text{HTTPS}$ \\ \hline
+        M9   & \textbf{$U$ \rightarrow $MV_1$} : [N6, $SignatureRes$, $Signature_U$]$_\text{HTTPS}$ \\ \hline
+
+        M10   & \textbf{$MV_1$ \rightarrow $SC_{Token}$} : [N7, $NFTMetadataReq$]$_\text{HTTPS}$ \\ \hline
+
+        M11   & \textbf{$SC_{Token}$ \rightarrow $MV_1$} : [N7, $NFTMetadataRes$]$_\text{HTTPS}$ \\ \hline
+        
+        M12   & \textbf{$MV_1$ \rightarrow $U$} : [N1, $serviceRes$]$_\text{HTTPS}$ \\ \hline
+    \end{tabular}%
+    }
+    \vspace{2mm}
+    \caption{NFT-Metaverse Identity Authentication Protocol}
+\label{tab:protocol_5}
+\end{table}
+\begin{itemize}
+    \item \textbf{Step 1:} In the first stage, Authentication process is initiated by a user ($U$) sends a service request ($serviceReq$) and a nonce ($N1$) to a metaverse ($MV_1$) through HTTPS.
+    \item \textbf{Step 2:} As a response, a message $M2$ is sent by the metaverse ($MV_2$) which includes a nonce ($N2$) and a Wallet Address Request ($WalletAddressReq$).
+    \item \textbf{Step 3:} The user ($U$) responds with its own wallet address ($WalletAddress_U$) together with the response ($WalletAddressRes$) and with the same nonce (N2) to the Metaverse ($MV_1$) over HTTPS.
+    \item \textbf{Step 4:} Then, the Metaverse ($MV_1$) sends a request to get NFTs ($NFTReq$) of that specific Wallet by passing its address($WalletAddress$) to the blockchain smart contract ($SC_{Token}$) in a secure channel through message $M4$.
+    \item \textbf{Step 5:} After that, the blockchain Smart contract ($SC_{Token}$) verifies it, processes the verification, and responds with message $M5$ containing the NFT response ($NFTRes$) with a list of NFTs of the User($NFTs^U$) back to the Metaverse ($MV_1$).
+    \item \textbf{Step 6:} In message $M6$, the Metaverse ($MV_1$) sends a registry check request ($registryCheckReq$) to the registry table ($SC_{Registry}$) via HTTPS, which carries a new nonce ($N4$) and a list of NFT isssuers public addresses
+    \\($NFTIssuerPublicAddresses$) to check whether NFT issuers are trusted or not.
+    \item \textbf{Step 7:} After that, the request is processed by the registry ($SC_{Registry}$) and it sends back a registry check response ($registryCheckRes$) with  an array of $booleans$ that show which NFTs have a trusted source (i.e. were not issued by rogue federated members) in message $M7$ to the Metaverse ($MV_1$).
+
+    \item \textbf{Step 8:} Upon verifying the NFT information, the Metaverse ($MV_1$) shows the trusted NFT data ($NFTs^U_{trusteeMV}$ ) and nonce ($N5$) to the user ($U$) using HTTPS.
+    
+    \item \textbf{Step 9:} The user($U$) will respond with the chosen NFT ($NFT^U_{mv}$) that they would like to use during the authentication process, referring to a nonce ($N5$) and sending it via HTTPS.
+ 
+    \item \textbf{Step 10:} Now, the Metaverse ($MV_1$) sends a challenge- response step by delivering Signature Request ($SignatureReq$) and a new nonce ($N6$) to the user ($U$) by HTTPS.
+    
+    \item \textbf{Step 11:} The user ($U$) responds with Signature Response ($SignatureRes$) that includes the user signature ($Signature_U$) and the nonce ($N6$) over Https.
+
+    \item \textbf{Step 12:} The Metaverse ($MV_1$) transmits an NFT metadata query \\($NFTMetadataReq$) to the blockchain smart contract ($SC_{Token}$) using a new nonce ($N7$) to verify the content of NFT.
+
+    \item \textbf{Step 13:} The blockchain smart contract ($SC_{Token}$) sends the metadata \\($NFTMetadataRes$) of the NFT back to the Metaverse ($MV_1$) with the nonce ($N7$) over HTTPS.
+
+    \item \textbf{Step 14:} The Metaverse ($MV_1$) requests the registry table ($SC_{Registry}$) via HTTPS by sending a nonce ($N8$) and ($isUserAllowedReq$) to query whether the user is permitted to use the service given.
+
+    \item \textbf{Step 15:}  The registry table ($SC_{Registry}$) returns the outcome of the authorization check ($isUserAllowedRes$) together with a nonce ($N8$) to the Metaverse ($MV_1$) via HTTPS.
+    
+    \item \textbf{Step 16:} Then, the Metaverse ($MV_1$) sends message $M16$ to the user ($U$). The service response ($serviceRes$) along with the initial nonce ($N1$) are both contained in the message.
+
+\end{itemize}
+
+\vspace{2mm}
+First of all, User will connect his Metamask wallet as shown in (figure \ref{last1}). After confirming the in the Metamask wallet, the welcome page will be shown to the user. Then, when user to the $View My NFTs$ tab, It will show all the NFTs to the user like (figure \ref{last3}). After clicking the specific NFTs and completing signature trhought metamask the User will be Successfully Authenticate to the Minecraft game in the Metaverse shown in (figure \ref{last}).
+
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.18]{images/usecase/3.pdf}}
+\vspace{5mm}
+\caption{Connecting Metamask Wallet}
+\label{last1}
+\end{figure}
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.40]{images/usecase/4.pdf}}
+\vspace{5mm}
+\caption{Wallet Connection Confirmation from Metamask}
+\label{auth2}
+\end{figure}
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.25]{images/usecase/newlyminted.pdf}}
+\vspace{5mm}
+\caption{Selecting NFT for Authentication}
+\label{last3}
+\end{figure}
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.40]{images/usecase/15.pdf}}
+\vspace{5mm}
+\caption{Providing Signature through Metamask}
+\label{auth4}
+\end{figure}
+
+\begin{figure}[H]
+\centering{\includegraphics[scale=0.25]{images/usecase/16.pdf}}
+\vspace{5mm}
+\caption{Login Confirmation Screen}
+\label{last}
+\end{figure}
+
+\vspace{2mm}
+
+
+
+
+% protocol Flow End
+% Protocol flow and Use Cases End
+% Discussion Start
+\section{Discussion}
+\subsection{Functional Requirement Analysis}
+The suggested system effectively covers all functional needs (F1-F4) and proves practical feasibility to use it to introduce NFT-based authentication in a federated metaverse infrastructure.
+\vspace{2mm}
+
+To fulfill F1, the system employs NFTs to the ERC-721 standard to provide user authentication. Such NFTs are serve as unique, verifiable credentials that are associated with the identities of individual users. These NFTs are authenticated by ownership verification through blockchain wallet (e.g., MetaMask) and one is able to perform a privacy-preserving authentication without referring to centralized identity stores or credentials.
+\vspace{2mm}
+
+For F2, the system is implemented in a public blockchain, which works as a middleware level to settle authentication transactions and facilitate identity verification in a decentralized manner. This eliminates the risks on centralized control and helps to support trustless interoperability. Every authentication is recorded in a distributed log that cannot be tampered with in the blockchain, guaranteeing the data integrity as well as transparency.
+\vspace{2mm}
+
+
+To meet F3, the system includes a federated architecture and has an admin panel which allows it to manage several multiple instances of the metaverse. The panel will offer the functionalities to add new metaverse networks to the federation, define access requirements and track the confirmation action. The system interoperability was also proved by testing with several simulated metaverses that showed that the NFT-based authentication mechanism can be applied across systems successfully. Furthermore, a federation type of voting system is applied in which all existing metaverses are required to reach a 60\%  Quorum Voting system to include a new metaverse platform into the federation, ensuring the decentralization as well as the trust within the federation.
+\vspace{2mm}
+
+
+For F4, the authentication system has been incorporated into standard blockchain wallets so that people can log in by using their NFTs that are stored in the wallet, like the MetaMask. The ownership is checked with cryptographic signatures, which allows getting the access securely and conveniently without using usernames or passwords. The utilization of the ERC-721 convention guarantees compatibility with extensively carried wallet infrastructures.
+
+\subsection{Security Requirement Analysis}
+Current system partially fulfills the security requirements (S1-S4). Although in S1 and S2 all the common features are implemented, in S3 and S4, some aspects still are not covered completely and propose ways of improvement in the future.
+
+\vspace{2mm}
+For S1, through the deployment of ERC-721 NFTs as authentication tokens, it is possible to use this blockchain technology to verify users before letting them access metaverse services. The signature is used to authenticate it with a cryptographic wallet, which can not be spoofed without the corresponding cryptographic key. This goes a long way in countering T1 (Spoofing) and T6 (Elevation of Privilege) as the strict access control is ensured and the danger of unwanted privilege elevation is eliminated.
+
+\vspace{2mm}
+For S2, The implementation public blockchain gives immutability and auditability of authentication transactions. Every authentication activity is recorded transparently, and allows complete traceability under which T2 (Tampering) and T3 (Repudiation) are alleviated. System accountability is enhanced by using blockchain consensus mechanisms, as it means that no entity can control transaction records.
+
+\vspace{2mm}
+S3 is partially addressed. Only valid NFT users get to authenticate but there is currently no definitive process to avoid or throttle badly-formed or unauthenticated requests early in the handling pipeline. Consequently, the system will remain susceptible against T5 (Denial of Service) when the attacker tries to overwhelm the authentication service with bad or excessive traffic. Such attacks should be countered in future by using request filtering, rate-limiting and validation on the level of smart contracts to improve their prevention.
+
+\vspace{2mm}
+S4 is also partially addressed. Although blockchain guarantees the authentication and ownership of the NFT credentials, it also makes all metadata of tokens to be publicly exposed because of the transparency of the work of public blockchains. This brings possible T4 (Information Disclosure) issues to the fore, particularly when the information of a sensitive nature metadata is encoded into the NFT. The system does not yet support such practices as encryption and storing sensitive data off-chain. In the future additional features could be implemented like zero-knowledge proofs(ZKPs), privacy-preserving metadata, or even encrypted IPFS links to completely satisfy this requirement.
+
+\subsection{Cost Analysis}
+
+When it comes to smart contracts, gas cost is the massive deal since every operation should pay the amount of the computational power that they utilise. Consider all the interactions that people have with smart contracts, minting an authentication NFT, voting to add a new metaverse to the federation, add a metaverse to the trust registry, etc. All of those operations lead to a gas charge, and the overall amount of those charges will define the scalability and the extent to which a dapp would be adopted.
+
+\vspace{5mm}
+
+We examined the number of units of gas consumed when you mint an NFT. We did every transaction through the Sepolia testnet in a secure environment, ensuring that each mint had a random username and email.
+
+\vspace{5mm}
+
+If we take a look at Table~\ref{tab:gascost} below which shows the gas cost incurred during the minting process.
+
+\begin{table}[!h]
+\centering
+\caption{Gas Cost Comparison of NFT Minting Method}
+\label{tab:gascost}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Trial No} & \textbf{Gas Used (units)} & \textbf{Gas Price (GWEI)} & \textbf{Total Cost (ETH)} \\
+\hline
+1 & 251385 & 1.633477894 & 0.00041063 \\
+2 & 268545 & 1.983769691 & 0.00053273 \\
+3 & 251409 & 1.811745275 & 0.00045549 \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\vspace{5mm}
+
+\vspace{5mm}
+
+Moreover, to better illustrate the cost differences, Figure~\ref{fig:gasbarchart} presents a bar chart comparing the gas usage across the three methods.
+
+\begin{figure}[!h]
+\centering
+\resizebox{0.95\linewidth}{!}{
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=.4cm,
+    width=0.9\textwidth,
+    height=8cm,
+    ylabel={Gas Used (units)},
+    symbolic x coords={Trial 1, Trial 2, Trial 3},
+    xtick=data,
+    ymin=100000,
+    ymax=300000,
+    enlarge x limits=0.25,
+    title={Gas Cost for NFT Minting Methods},
+    xticklabel style={font=\small},
+    yticklabel style={
+        /pgf/number format/fixed,
+        /pgf/number format/precision=0,
+        font=\small
+    },
+    nodes near coords,
+    nodes near coords style={
+        /pgf/number format/fixed,
+        /pgf/number format/precision=0,
+        font=\small
+    }
+]
+\addplot coordinates {
+    (Trial 1, 251385)
+    (Trial 2, 268545)
+    (Trial 3, 251409)
+};
+\end{axis}
+\end{tikzpicture}
+}
+\caption{Bar chart comparing gas cost for different NFT minting methods}
+\label{fig:gasbarchart}
+\end{figure}
+
+\vspace{5mm}
+
+In conclusion, the above information and the visualization demonstrates that each of the mint transactions consumes approximately the same amount of gas, and the differences between them are practically zero. The cost of gas does not creep upwards throughout the trials, and therefore we can assume that the presented authentication mechanism is expected to perform well on large federative systems.
+
+\subsection{Advantages}
+The newly proposed NFT-based authentication system has a number of strong benefits that can help improve security, privacy of the user, flexibility and interoperability in a federated metaverse environment. First of all, the system utilizes the ERC-721 standard, which ensures that every NFT used as a tool of authentication is unique, verifiable, and tamper-proof. Users can own and control their digital identity in a safe environment using popular crypto wallets (e.g., MetaMask). Thus, the users are not being dependent on centralized identity service providers.
+\vspace{2mm}
+
+Among the most important advantages is the possibility of users to prove their authenticity on different systems of the metaverse in the federation when only one NFT credential is used. This lessens the need of numerous registrations and supports an easy access across the platform user experience. The federation model with the support of the admin panel allows having multiple metaverse instances involved in a common authentication environment and retains the decentralized control. Such an organization increases flexibility and scalability and does not entail centralization vices. 
+
+\vspace{2mm}
+Additionally, the authentication processes carried out on-chain are completely transparent and auditable. Since all the authentication transactions are logged on the public blockchain, there is no possibility of altering access records and creating fake access records. This assists in creating trust amongst metaverses that interact and discourage malicious actors.
+
+\vspace{2mm}
+The other benefit is the autonomy and privacy of the user. Data theft and identity theft is minimized as a user will be in control of his or her NFT and no sensitive data will be stored on a centralized server. The system also provides the uniqueness of session with the help of cryptographic confirmation based on the wallet, which is really effective to avoid replaying attacks and illegal requests of access. Overall, the proposed system increases security, decentralization, interoperability, and trust of users which are fundamental attributes of the secure and scalable network of the federated metaverse.
+
+\subsection{Challenges and Limitations}
+
+In spite of its advanced architecture, the system has a set of technical and practical challenges. One of them is the public exposure of metadata related to NFTs. Despite NFT-generated invulnerable and traceable immutability and traceability, they have their own operation basis, which occurs on a public blockchain, thus potentially revealing non-sensitive but linkable metadata. The challenge to have privacy and make the best use of blockchain technology transparency is something that continues to face certain challenges.
+
+\vspace{2mm}
+Another restriction is in how unverified or malicious requests are handled. The implementation that is currently present optimises the use of NFTs by denying access to non-valid NFTs, but does not largely optimise the fore-time rejection of invalid or malformed authentication attempts in the early phase. It may result in loss of efficiency or even points of weakness when the amount of requests are large.
+
+\vspace{2mm}
+Additionally, cross-platform interoperability which could be proved in internal simulations, in real life implementation, could be restricted by differences in API structures, rendering engines, and platform policies. It would need more effort to open up standard yet universally applicable integration standard that would need to be worked on to set some common protocols and 
+
+\vspace{2mm}
+The other restriction is caused by the fact that the existing incompatibility between VR headsets, such as Meta Quest, and authentication systems via a wallet, such as MetaMask. As MetaMask usually works as browser extensions or mobile apps, users need to change their VR setup to a desktop where the authentication can be performed. it not only spoil the immersive experience, but it also creates friction in usability, as those users who do not have the easy access to a physical keyboard or an external device will have problems using them in VR. This limitations restricts ease of access, and user convenience within full immersive environments. compatibility rules.
+
+\vspace{2mm}
+The usability also brings in the aspect of relying on user wallet interactions. Not every user might know what wallet-based authentication is and users who are not as technically savvy might run obstacles on adopting such a solution. When it comes to the optimal level of security and ease of use, it has to be balanced, and it requires constant improvements.
+
+
+
+
+% End of Discussion
+
+
+% Future Work & Conclusion begin
+\section{Future Work \& Conclusion}
+\subsection{Future Work}
+To reinforce the capacities and enlarge the usability of the suggested system multiple future work directions are imagined. Among these priorities is the need to come up with uniform APIs and SDKs that can be used to achieve easy integration of the authentication mechanism on more metaverse platforms. This will facilitate ease of onboarding and improve standardization of communication regulations between systems and speed up adoption and interoperability.
+
+\vspace{2mm}
+A promising additional improvement will be the incorporation of decentralized file storage, e.g. InterPlanetary File System (IPFS) to store assets (asset-related metadata, or NFT-related metadata) or governance metadata off-chain. By combining IPFS with blockchain, the system will be able to allow enhanced scalability and decreased storage overhead on chain, whilst still keeping the disruptive aspect of immutability and verifiability of essential data through content addressing. It can be particularly handy in decreasing transactional costs and improving privacy because sensitive or bulky data can simply be stored off-chain, yet just cryptography hashes are kept on-chain.
+
+\vspace{2mm}
+It is also the work of the future to consider privacy protection mechanisms, e.g., zero-knowledge proofs (ZKPs), encrypted metadata or selective disclosure approaches to in order to guarantee anonymity of the user as well as data security in the case of public blockchains. It will be useful in counterbalancing the fundamental intransigence of blockchain and the confidentiality concerns of digital identity.
+
+\vspace{2mm}
+Further on, introducing automation of the request filtering and intelligent traffic management, which will increase the efficiency and resilience of the authentication process under the changed condition of the load. This involve initial filtering of the invalid, unauthorized request at once to save the unnecessary load to the system and minimize the possible attack plane.
+
+\vspace{2mm}
+Finally, by expending the administrative capabilities of the system which include dynamic trust scoring, role-based access-control, and adaptive policy-enforcement- the ability to handle smaller grained federation management, and governance would be facilitated. This will enable metaverse networks to specify and develop access models on a per-time basis depending upon the level of trust, or behavior or requirement of compliance to it. With these improvements, the system would be transformed into a privacy-sensitive, highly scalable and versatile solution of secure identity management and federated administration in decentralized virtual world.
+
+\subsection{Conclusion}
+The Metaverse introduces a new age of digital interaction via immersive augmented and virtual realities, but identity and access across overlapping networks becomes a potentially life-altering issue. Conventional, password-driven and centralized authentication systems lack the ability to mitigate the privacy, security and interoperability requirements of decentralized Metaverse systems.
+
+\vspace{2mm}
+The current thesis suggests a secure and NFT-built authentication system in a federated Metaverse framework, in which a system of various platforms comprises a Circle of Trust (CoT) and executes decentralized and trustworthy identity checks. The system takes advantage of the immutable and transparent nature of blockchain and utilizes smart contracts and ERC-721 NFTs by making them as tamper-proof digital credentials, cryptographically signed and verifiable in federated spaces.
+
+\vspace{2mm}
+The protocols and architecture have been developed and implemented partially with Solidity, Web3.js, node.js and ECDSA signatures which show the practicality of decentralized identity management. In comparative analysis, our method has significantly improved decentralization, control of users, and ability to resist spoofing of identities compared to approaches that are traditional.
+
+\vspace{2mm}
+Future research must look into zero-knowledge proofs in the area of privacy, embrace decentralized identity principles such as DIDs and VCs, the shortcomings of small-scale adoption of the current system, create governance frameworks of federated trust and integrate adaptive security and multifactor authentication.
+
+\vspace{2mm}
+ In Summary, this thesis forms the foundation of the decentralized authentication infrastructure based on NFTs, specific to the demands of federated Metaverses. It deals with the shortcomings of the traditional systems, and creates possibilities of safe, scalable and user driven identity management within the immersive digital world.
+% Future Work & Conclusion End
+
+
+
+
+
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{reference}
+
+\end{document}
